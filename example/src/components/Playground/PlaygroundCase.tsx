@@ -25,9 +25,7 @@ export const PlaygroundCase: React.FC<PlaygroundCaseProps> = (props) => {
         style={styles.button}
         onPress={props.onPress}
       >
-        <Text style={styles.buttonText}>
-          {props.actionLabel ?? 'Run Case'}
-        </Text>
+        <Text style={styles.buttonText}>{props.actionLabel ?? 'Run Case'}</Text>
       </TouchableOpacity>
       <View style={styles.outputContainer}>
         <Text style={styles.outputLabel}>Output</Text>
