@@ -9,8 +9,8 @@ import { initPhotosProcessor } from './cases/initPhotosProcessor';
 
 export default function App() {
   const [activeAction, setActiveAction] = useState(-1);
-  const [output, setOutput] = useState<any>(null);
-  const [error, setError] = useState<any>(null);
+  const [output, setOutput] = useState<unknown>(null);
+  const [error, setError] = useState<unknown>(null);
 
   useEffect(() => {
     initSdk({
@@ -43,8 +43,7 @@ export default function App() {
     },
     {
       name: 'Init Photos processor',
-      description:
-        'Scans the gallery and syncs all the photos that are not uploaded yet',
+      description: 'Scans the gallery and syncs all the photos that are not uploaded yet',
       run: initPhotosProcessor,
     },
   ];
@@ -73,9 +72,7 @@ export default function App() {
           />
         </View>
       ))}
-      {error ? (
-        <Text style={styles.error}>{JSON.stringify(error, null, 2)}</Text>
-      ) : null}
+      {error ? <Text style={styles.error}>{JSON.stringify(error, null, 2)}</Text> : null}
     </ScrollView>
   );
 }

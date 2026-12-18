@@ -11,8 +11,7 @@ export type SdkConfig = {
 };
 
 export type GetNativeInternxtMobileSdkFunction = () => NativeInternxtMobileSDK;
-export type GetNativeInternxtPhotosMobileSdkFunction =
-  () => NativeInternxtPhotosMobileSDK;
+export type GetNativeInternxtPhotosMobileSdkFunction = () => NativeInternxtPhotosMobileSDK;
 
 export interface NativeInternxtMobileSDK {
   /**

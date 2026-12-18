@@ -39,6 +39,4 @@ class InternxtMobileSDKConfig {
   }
 }
 
-export const internxtMobileSDKConfig = new InternxtMobileSDKConfig(
-  getInternxtMobileSDK
-);
+export const internxtMobileSDKConfig = new InternxtMobileSDKConfig(getInternxtMobileSDK);

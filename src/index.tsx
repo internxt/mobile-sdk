@@ -11,10 +11,7 @@ export async function initSdk(config: SdkConfig) {
   return NativeSdk.initSdk(config);
 }
 
-export async function setAuthTokens(config: {
-  accessToken: string;
-  newToken: string;
-}) {
+export async function setAuthTokens(config: { accessToken: string; newToken: string }) {
   return NativeSdk.setAuthTokens(config);
 }
 
