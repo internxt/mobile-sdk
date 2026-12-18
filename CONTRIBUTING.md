@@ -6,9 +6,10 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-To get started with the project, run `npm run bootstrap` in the root directory to install the dependencies of the library and the example app, and the iOS pods:
+To get started with the project, create your `.npmrc` from the template, so `@internxt` packages are installed from npm. Then run `npm run bootstrap` in the root directory to install the dependencies of the library and the example app, and the iOS pods:
 
 ```sh
+cp .npmrc.template .npmrc
 npm run bootstrap
 ```
 
