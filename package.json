@@ -41,7 +41,10 @@
     "ios",
     "android"
   ],
-  "repository": "https://github.com/internxt/mobile-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/internxt/mobile-sdk.git"
+  },
   "author": "PixoDev <robert@internxt.com> (https://internxt.com)",
   "license": "MIT",
   "bugs": {
