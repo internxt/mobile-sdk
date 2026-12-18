@@ -32,8 +32,8 @@
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "prepack": "bob build",
     "release": "release-it",
-    "example": "yarn --cwd example",
-    "bootstrap": "yarn example && yarn install && yarn example pods",
+    "example": "npm --prefix example run",
+    "bootstrap": "npm install --prefix example && npm install && npm run example pods",
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build"
   },
   "keywords": [
@@ -80,7 +80,6 @@
   "engines": {
     "node": ">=22.12.0"
   },
-  "packageManager": "yarn@1.22.22",
   "jest": {
     "preset": "@react-native/jest-preset",
     "modulePathIgnorePatterns": [
@@ -152,8 +151,13 @@
       ]
     ]
   },
-  "resolutions": {
-    "react-native-builder-bob/glob": "^14.0.6",
-    "@typescript-eslint/typescript-estree/minimatch": "^11.0.8"
+  "overrides": {
+    "@types/react": "$@types/react",
+    "react-native-builder-bob": {
+      "glob": "^14.0.6"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
