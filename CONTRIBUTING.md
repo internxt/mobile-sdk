@@ -79,13 +79,12 @@ Our pre-commit hooks verify that the linter and tests pass when committing.
 
 ### Publishing to npm
 
-We use [release-it](https://github.com/release-it/release-it) to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
+New versions are published to npm by the publish workflow with [trusted publishing](https://docs.npmjs.com/trusted-publishers). To publish a new version:
 
-To publish new versions, run the following:
+1. Bump `version` in `package.json` and merge it into `main`.
+2. Create a GitHub release from `main` with a tag like `v1.2.3`.
 
-```sh
-npm run release
-```
+Creating the release runs the tests and publishes the package to npm.
 
 ### Scripts
 
