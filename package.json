@@ -34,6 +34,7 @@
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
     "prepack": "bob build",
+    "prepare": "husky",
     "example": "npm --prefix example run",
     "bootstrap": "npm install --prefix example && npm install && npm run example pods",
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build"
@@ -65,7 +66,9 @@
     "@types/react": "^18.3.33",
     "del-cli": "^6.0.0",
     "eslint": "^10.17.0",
+    "husky": "^9.1.7",
     "jest": "^29.7.0",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "react": "19.2.3",
     "react-native": "0.86.3",
@@ -105,5 +108,14 @@
     "react-native-builder-bob": {
       "glob": "^14.0.6"
     }
+  },
+  "lint-staged": {
+    "*.{js,mjs,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
   }
 }
