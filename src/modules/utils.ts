@@ -9,6 +9,4 @@ class InternxtMobileSDKUtils {
   }
 }
 
-export const internxtMobileSDKUtils = new InternxtMobileSDKUtils(
-  getInternxtMobileSDK
-);
+export const internxtMobileSDKUtils = new InternxtMobileSDKUtils(getInternxtMobileSDK);

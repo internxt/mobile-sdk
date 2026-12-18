@@ -17,7 +17,7 @@ export const processSingleDevicePhoto = async () => {
         config.getProperty('PLAIN_MNEMONIC'),
         config.getProperty('PHOTOS_DEVICE_ID'),
         config.getProperty('PHOTOS_USER_ID'),
-        new Date().toISOString()
+        new Date().toISOString(),
       );
     }
 

@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-  StyleSheet,
-} from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 
 export interface PlaygroundCaseProps {
   name: string;
@@ -20,20 +14,13 @@ export const PlaygroundCase: React.FC<PlaygroundCaseProps> = (props) => {
     <View style={styles.container}>
       <Text style={styles.name}>{props.name}</Text>
       <Text style={styles.description}>{props.description}</Text>
-      <TouchableOpacity
-        activeOpacity={0.9}
-        style={styles.button}
-        onPress={props.onPress}
-      >
+      <TouchableOpacity activeOpacity={0.9} style={styles.button} onPress={props.onPress}>
         <Text style={styles.buttonText}>{props.actionLabel ?? 'Run Case'}</Text>
       </TouchableOpacity>
       <View style={styles.outputContainer}>
         <Text style={styles.outputLabel}>Output</Text>
         {props.output ? (
-          <ScrollView
-            contentContainerStyle={styles.outputContent}
-            style={styles.outputScroll}
-          >
+          <ScrollView contentContainerStyle={styles.outputContent} style={styles.outputScroll}>
             <Text>{JSON.stringify(props.output, null, 2)}</Text>
           </ScrollView>
         ) : null}

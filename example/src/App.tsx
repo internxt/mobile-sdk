@@ -43,8 +43,7 @@ export default function App() {
     },
     {
       name: 'Init Photos processor',
-      description:
-        'Scans the gallery and syncs all the photos that are not uploaded yet',
+      description: 'Scans the gallery and syncs all the photos that are not uploaded yet',
       run: initPhotosProcessor,
     },
   ];
@@ -73,9 +72,7 @@ export default function App() {
           />
         </View>
       ))}
-      {error ? (
-        <Text style={styles.error}>{JSON.stringify(error, null, 2)}</Text>
-      ) : null}
+      {error ? <Text style={styles.error}>{JSON.stringify(error, null, 2)}</Text> : null}
     </ScrollView>
   );
 }
