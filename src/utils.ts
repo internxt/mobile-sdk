@@ -5,7 +5,7 @@ export function getFromMobileSdk<T>(key: string) {
 
   if (!sdk) {
     throw new Error(
-      `SDK module is null, there could be an issue with /android or /ios source code compilation`
+      'SDK module is null, there could be an issue with /android or /ios source code compilation'
     );
   }
 

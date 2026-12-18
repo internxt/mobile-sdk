@@ -9,8 +9,8 @@ import { initPhotosProcessor } from './cases/initPhotosProcessor';
 
 export default function App() {
   const [activeAction, setActiveAction] = useState(-1);
-  const [output, setOutput] = useState<any>(null);
-  const [error, setError] = useState<any>(null);
+  const [output, setOutput] = useState<unknown>(null);
+  const [error, setError] = useState<unknown>(null);
 
   useEffect(() => {
     initSdk({

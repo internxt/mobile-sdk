@@ -11,8 +11,8 @@ export interface PlaygroundCaseProps {
   name: string;
   description: string;
   actionLabel: string;
-  onPress: () => Promise<any>;
-  output: any;
+  onPress: () => Promise<unknown>;
+  output: unknown;
 }
 
 export const PlaygroundCase: React.FC<PlaygroundCaseProps> = (props) => {

@@ -32,17 +32,19 @@ To run the example app on iOS:
 npm run example ios
 ```
 
-Make sure your code passes TypeScript and ESLint. Run the following to verify:
+Make sure your code passes TypeScript, ESLint and Prettier. Run the following to verify:
 
 ```sh
 npm run typecheck
 npm run lint
+npm run format
 ```
 
-To fix formatting errors, run the following:
+To fix lint and formatting errors, run the following:
 
 ```sh
-npm run lint -- --fix
+npm run lint:fix
+npm run format:fix
 ```
 
 Remember to add tests for your change if possible. Run the unit tests by:
@@ -93,6 +95,7 @@ The `package.json` file contains various scripts for common tasks:
 - `npm run bootstrap`: setup project by installing all dependencies and pods.
 - `npm run typecheck`: type-check files with TypeScript.
 - `npm run lint`: lint files with ESLint.
+- `npm run format`: check formatting with Prettier.
 - `npm test`: run unit tests with Jest.
 - `npm run example start`: start the Metro server for the example app.
 - `npm run example android`: run the example app on Android.
