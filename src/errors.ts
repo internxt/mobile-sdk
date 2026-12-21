@@ -7,9 +7,7 @@ export class MethodNotAvailableOniOS extends Error {
 
 export class MethodNotAvailableOnAndroid extends Error {
   constructor() {
-    super(
-      'This method is not available in the Internxt Mobile SDK for Android'
-    );
+    super('This method is not available in the Internxt Mobile SDK for Android');
     Object.setPrototypeOf(this, MethodNotAvailableOnAndroid.prototype);
   }
 }

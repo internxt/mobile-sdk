@@ -6,57 +6,57 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-To get started with the project, run `yarn` in the root directory to install the required dependencies for each package:
+To get started with the project, create your `.npmrc` from the template, so `@internxt` packages are installed from npm. Then run `npm run bootstrap` in the root directory to install the dependencies of the library and the example app, and the iOS pods:
 
 ```sh
-yarn
+cp .npmrc.template .npmrc
+npm run bootstrap
 ```
-
-> While it's possible to use [`npm`](https://github.com/npm/cli), the tooling is built around [`yarn`](https://classic.yarnpkg.com/), so you'll have an easier time if you use `yarn` for development.
 
 While developing, you can run the [example app](/example/) to test your changes. Any changes you make in your library's JavaScript code will be reflected in the example app without a rebuild. If you change any native code, then you'll need to rebuild the example app.
 
 To start the packager:
 
 ```sh
-yarn example start
+npm run example start
 ```
 
 To run the example app on Android:
 
 ```sh
-yarn example android
+npm run example android
 ```
 
 To run the example app on iOS:
 
 ```sh
-yarn example ios
+npm run example ios
 ```
 
-Make sure your code passes TypeScript and ESLint. Run the following to verify:
+Make sure your code passes TypeScript, ESLint and Prettier. Run the following to verify:
 
 ```sh
-yarn typecheck
-yarn lint
+npm run typecheck
+npm run lint
+npm run format
 ```
 
-To fix formatting errors, run the following:
+To fix lint and formatting errors, run the following:
 
 ```sh
-yarn lint --fix
+npm run lint:fix
+npm run format:fix
 ```
 
 Remember to add tests for your change if possible. Run the unit tests by:
 
 ```sh
-yarn test
+npm test
 ```
 
 To edit the Objective-C or Swift files, open `example/ios/MobileSdkExample.xcworkspace` in XCode and find the source files at `Pods > Development Pods > @internxt/mobile-sdk`.
 
 To edit the Java or Kotlin files, open `example/android` in Android studio and find the source files at `internxt-mobile-sdk` under `Android`.
-
 
 ### Commit message convention
 
@@ -69,37 +69,35 @@ We follow the [conventional commits specification](https://www.conventionalcommi
 - `test`: adding or updating tests, e.g. add integration tests using detox.
 - `chore`: tooling changes, e.g. change CI config.
 
-Our pre-commit hooks verify that your commit message matches this format when committing.
-
 ### Linting and tests
 
 [ESLint](https://eslint.org/), [Prettier](https://prettier.io/), [TypeScript](https://www.typescriptlang.org/)
 
 We use [TypeScript](https://www.typescriptlang.org/) for type checking, [ESLint](https://eslint.org/) with [Prettier](https://prettier.io/) for linting and formatting the code, and [Jest](https://jestjs.io/) for testing.
 
-Our pre-commit hooks verify that the linter and tests pass when committing.
+The pre-commit hook runs ESLint and Prettier on the staged files, fixing what it can, and runs the tests. The commit is blocked if an error remains.
 
 ### Publishing to npm
 
-We use [release-it](https://github.com/release-it/release-it) to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
+New versions are published to npm by the publish workflow with [trusted publishing](https://docs.npmjs.com/trusted-publishers). To publish a new version:
 
-To publish new versions, run the following:
+1. Bump `version` in `package.json` and merge it into `main`.
+2. Create a GitHub release from `main` with a tag like `v1.2.3`.
 
-```sh
-yarn release
-```
+Creating the release runs the tests and publishes the package to npm.
 
 ### Scripts
 
 The `package.json` file contains various scripts for common tasks:
 
-- `yarn bootstrap`: setup project by installing all dependencies and pods.
-- `yarn typecheck`: type-check files with TypeScript.
-- `yarn lint`: lint files with ESLint.
-- `yarn test`: run unit tests with Jest.
-- `yarn example start`: start the Metro server for the example app.
-- `yarn example android`: run the example app on Android.
-- `yarn example ios`: run the example app on iOS.
+- `npm run bootstrap`: setup project by installing all dependencies and pods.
+- `npm run typecheck`: type-check files with TypeScript.
+- `npm run lint`: lint files with ESLint.
+- `npm run format`: check formatting with Prettier.
+- `npm test`: run unit tests with Jest.
+- `npm run example start`: start the Metro server for the example app.
+- `npm run example android`: run the example app on Android.
+- `npm run example ios`: run the example app on iOS.
 
 ### Sending a pull request
 

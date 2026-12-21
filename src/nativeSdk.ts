@@ -2,7 +2,7 @@ import { NativeModules, Platform, DeviceEventEmitter } from 'react-native';
 import type { SdkConfig } from './types/sdk';
 
 const LINKING_ERROR =
-  `The package '@internxt/mobile-sdk' doesn't seem to be linked. Make sure: \n\n` +
+  "The package '@internxt/mobile-sdk' doesn't seem to be linked. Make sure: \n\n" +
   Platform.select({ ios: "- You have run 'pod install'\n", default: '' }) +
   '- You rebuilt the app after installing the package\n' +
   '- You are not using Expo Go\n';
@@ -15,13 +15,13 @@ const MobileSdk = NativeModules.MobileSdk
         get() {
           throw new Error(LINKING_ERROR);
         },
-      }
+      },
     );
 
 async function uploadFile(
   path: string,
   mnemonic: string,
-  bucketId: string
+  bucketId: string,
 ): Promise<{
   encryptedFilePath: string;
   encryptedFileHash: string;
@@ -47,7 +47,7 @@ async function processPhotosItem(
   photosUserId: string,
   deviceId: string,
   userId: string,
-  takenAtISO: string
+  takenAtISO: string,
 ) {
   return MobileSdk.processPhotosItem({
     plainFilePath: path,
@@ -61,23 +61,18 @@ async function processPhotosItem(
 }
 export const NativeSdk = {
   initSdk: async (config: SdkConfig) => MobileSdk.init(config),
-  setAuthTokens: async (config: { accessToken: string; newToken: string }) =>
-    MobileSdk.setAuthTokens(config),
+  setAuthTokens: async (config: { accessToken: string; newToken: string }) => MobileSdk.setAuthTokens(config),
   core: {
     uploadFile,
   },
   fs: {
-    saveFileToDownloads: (originPath: string) =>
-      MobileSdk.saveToDownloads(originPath),
+    saveFileToDownloads: (originPath: string) => MobileSdk.saveToDownloads(originPath),
   },
   photos: {
     initPhotosProcessor: MobileSdk.initPhotosProcessor as () => Promise<void>,
     processPhotosItem,
     onPhotoSynced: (callback: (data: any) => void) => {
-      const subscription = DeviceEventEmitter.addListener(
-        'onPhotoProcessed',
-        callback
-      );
+      const subscription = DeviceEventEmitter.addListener('onPhotoProcessed', callback);
 
       return subscription.remove;
     },
